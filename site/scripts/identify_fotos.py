@@ -100,11 +100,22 @@ def full_score(lines, name):
 
 
 def dose_score(lines, name):
-    nums = numbers(name)
-    if not nums:
-        return 1.0
+    """Coincidencia de la dosis con su unidad (ej. '5 mg' -> '5mg')."""
     ocr = norm(" ".join(lines))
-    return sum(1 for n in nums if n in ocr) / len(nums)
+    doses = re.findall(r"(\d+(?:[.,]\d+)?)\s*(mg|mcg|ml|ui|iu|comp|tab)", name.lower())
+    if not doses:
+        nums = re.findall(r"\d+", name)
+        if not nums:
+            return 1.0
+        return sum(1 for n in nums if n in ocr) / len(nums)
+    score = 0.0
+    for num, unit in doses:
+        token = norm(num + unit)
+        if token in ocr:
+            score = 1.0
+        elif norm(num) in ocr:
+            score = max(score, 0.6)
+    return score
 
 
 def ocr_lines(path, engine):

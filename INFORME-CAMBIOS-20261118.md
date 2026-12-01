@@ -130,7 +130,11 @@ La fila `Stanozolol 50mg x 50 comp` de Eminence era en realidad el **Stanoprime 
 | Stanoprime 50 mg (50 mg/ml, 10 ampollas) | EMINENCE · Inyectables | $54.99 | `EMI-DEF-021` | Oculto (stock 0) |
 | Stanoprime 10 mg (oral, 50 tabletas) | EMINENCE · Orales | $36.99 | `EMI-DEF-022` | Oculto (sin stock) |
 
-### 1.13 Ajustes técnicos del sitio
+### 1.13 Compuesto corregido: Androlic
+
+La caja de Landerlan dice **“ANDROLIC · Mesterolona 25 mg”** (20 comprimidos), no oximetolona. Se corrigió el nombre, el compuesto en la ficha y el beneficio (antes decía “Volumen Extremo + Fuerza”, ahora “Definición + Dureza”). Sigue publicado en $54.99.
+
+### 1.14 Ajustes técnicos del sitio
 
 - Presentaciones con precio y stock por variante.
 - Filtro por categoría y por marca, y buscador por nombre.
@@ -153,7 +157,6 @@ Casos donde la evidencia no alcanza para corregir sin confirmación. **No se toc
 
 | Producto | Motivo |
 |---|---|
-| **Androlic 25 mg** | La ficha de Landerlan lo describe como **mesterolona** 25 mg (20 comp), no oximetolona. Confirmar con la caja física antes de cambiar el compuesto. |
 
 ---
 

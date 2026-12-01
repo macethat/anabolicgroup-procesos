@@ -36,8 +36,8 @@
 | `LAN-DEF-017` | Drostenoland Metil Drostanolona 10 mg | DEF · Definición / dureza | Orales | Oculto |
 | `LAN-DEF-022` | Trembolona Acetato 100 mg | DEF · Definición / dureza | Inyectables | Oculto |
 | `LAN-QUI-003` | Clenbuterol 0.04 mg | QUI · Quema / pérdida de grasa | Orales | Público |
-| `LAN-REC-018` | HCG 5000 UI | REC · Recuperación / PCT | Inyectables | Oculto |
-| `LAN-VOL-001` | Androlic 25 mg - Oximetolona | VOL · Volumen / masa magra | Orales | Público |
+| `LAN-REC-018` | HCG 5000 UI | REC · Recuperación / PCT | Inyectables | Público |
+| `LAN-VOL-001` | Androlic 25 mg - Mesterolona | VOL · Volumen / masa magra | Orales | Público |
 | `LAN-VOL-002` | Boldenona 250 mg | VOL · Volumen / masa magra | Inyectables | Público |
 | `LAN-VOL-004` | Decaland 200 mg | VOL · Volumen / masa magra | Inyectables | Público |
 | `LAN-VOL-006` | Durateston Plus Gold 10 ml | VOL · Volumen / masa magra | Inyectables | Público |
