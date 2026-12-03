@@ -940,3 +940,7 @@ El listado se pagina de 21 en 21: portada 61 productos -> 21 / 21 / 19. Aplica t
 ### 2026-12-03 - Fix: paginador se pegaba al header
 
 El paginador usaba `<nav>`, y la regla CSS `nav{position:fixed}` aplicaba a todo nav, no solo al header: el paginador quedaba fijo arriba y tapaba el header. Se cambio el selector a `#nav` (y `#nav.solid`). Ademas se agrego `html{scroll-padding-top:84px}` para que los saltos a #catalogo no queden debajo del header fijo.
+
+### 2026-12-03 - Hero: contadores ocultos, nuevo subtitulo y linea
+
+Se ocultaron los contadores del hero (Productos / Marcas / Precios) con `display:none` (el markup queda para restaurar). Se reemplazo el subtitulo ("Precios en USD..." fuera) por copy tecnico sobre seleccion por concentracion, presentacion y trazabilidad, stock verificado y asesoria. Se agrego una linea horizontal (`.hero-rule`) despues del subtitulo, como separador antes de los CTA.

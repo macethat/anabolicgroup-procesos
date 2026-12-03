@@ -62,8 +62,9 @@ p{margin:0 0 20px;max-width:64ch}
 .hero .wrap{position:relative;z-index:1;width:100%}.hero-inner{max-width:680px}
 .hero h1{font-size:clamp(46px,7.4vw,94px);letter-spacing:-.03em;line-height:1;margin:14px 0 18px}
 .hero h1 em{font-family:var(--f-display);font-style:italic;color:var(--accent)}
-.hero .lead{color:var(--muted);font-size:16px;max-width:46ch;margin-bottom:28px}
-.stats{display:flex;flex-wrap:wrap;gap:40px;margin:0 0 30px;padding-top:22px;border-top:1px solid var(--rule);max-width:520px}
+.hero .lead{color:var(--muted);font-size:16px;max-width:46ch;margin-bottom:22px}
+.hero-rule{border-top:1px solid var(--rule);max-width:520px;margin:0 0 28px}
+.stats{display:none;flex-wrap:wrap;gap:40px;margin:0 0 30px;padding-top:22px;border-top:1px solid var(--rule);max-width:520px}
 .stats div{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .stats b{display:block;font-family:var(--f-display);font-size:30px;font-weight:400;color:var(--ink);margin-bottom:2px;text-transform:none;letter-spacing:-.02em}
 .hero-cta{display:flex;flex-wrap:wrap;gap:30px;align-items:center}
