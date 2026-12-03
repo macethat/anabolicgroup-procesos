@@ -936,3 +936,7 @@ En <=820px el formulario de busqueda pasa a grid de una columna: categoria, marc
 ### 2026-12-03 - Paginacion del catalogo (3 paginas)
 
 El listado se pagina de 21 en 21: portada 61 productos -> 21 / 21 / 19. Aplica tambien a marca, categoria y buscador (si superan 21 resultados). Los enlaces conservan los filtros (`p` se suma a la query) y saltan a #catalogo; `?p` fuera de rango se ajusta a la ultima pagina. Nuevo componente `.pager` (numeros, anterior/siguiente y "Pagina X de Y · N productos").
+
+### 2026-12-03 - Fix: paginador se pegaba al header
+
+El paginador usaba `<nav>`, y la regla CSS `nav{position:fixed}` aplicaba a todo nav, no solo al header: el paginador quedaba fijo arriba y tapaba el header. Se cambio el selector a `#nav` (y `#nav.solid`). Ademas se agrego `html{scroll-padding-top:84px}` para que los saltos a #catalogo no queden debajo del header fijo.
