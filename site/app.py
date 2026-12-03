@@ -89,14 +89,14 @@ def create_app():
         return query(
             """SELECT b.id, b.name, b.slug, COUNT(p.id) AS n
                FROM brands b LEFT JOIN products p ON p.brand_id = b.id AND p.is_published = 1
-               GROUP BY b.id, b.name, b.slug ORDER BY b.sort_order, b.name"""
+               GROUP BY b.id, b.name, b.slug HAVING n > 0 ORDER BY b.sort_order, b.name"""
         )
 
     def get_categories():
         return query(
             """SELECT c.id, c.name, c.slug, COUNT(p.id) AS n
                FROM categories c LEFT JOIN products p ON p.category_id = c.id AND p.is_published = 1
-               GROUP BY c.id, c.name, c.slug ORDER BY c.name"""
+               GROUP BY c.id, c.name, c.slug HAVING n > 0 ORDER BY c.name"""
         )
 
     @app.get("/")
@@ -136,8 +136,9 @@ def create_app():
         sql = PRODUCT_SQL
         args = []
         if q:
-            sql += " AND p.name LIKE %s"
-            args.append("%" + q + "%")
+            for term in [t for t in q.split() if t]:
+                sql += " AND (p.search_text LIKE %s OR p.name LIKE %s)"
+                args.extend(["%" + term + "%", "%" + term + "%"])
         if marca:
             sql += " AND b.slug = %s"
             args.append(marca)

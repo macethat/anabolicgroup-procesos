@@ -907,3 +907,11 @@ Se recibieron las 89 imagenes con fondo satinado, se mapearon (OCR + nombre come
 - Las carpetas de trabajo (`fotos-productos/`, `imagenes/`) salen del control de versiones para no inflar el repo.
 
 Correcciones manuales del mapeo: Androlic (estaba como Provix), Clembutrex 40 mcg (estaba como Clenbuterol Landerlan), Testosterona Propinato, Razor (estaba como Trembolona Enantato) y Triple XXX (estaba como Razor).
+
+### 2026-12-03 - Buscador por compuesto (no solo por nombre)
+
+Se agrego la columna `products.search_text`: nombre + marca + categoria + tagline + sinonimos del compuesto detectado en el nombre (y un mapa manual para mezclas como Razor, Titan y Sustaplex). El buscador ahora separa la consulta en palabras y busca cada una en `search_text` y en el nombre.
+
+Ejemplos verificados: "trembolona" -> Trenoprime 100 mg y Triple XXX (los Trenboplex y las Trembolona de Landerlan estan ocultos, por eso no salen); "masteron" -> Drostoprime, Drostanolona Propionato, Mastaplex, Razor; "anavar" y "winstrol" tambien resuelven por sinonimo.
+
+Script: `site/scripts/build_search_text.py` (reconstruye los terminos de los 89 productos).
