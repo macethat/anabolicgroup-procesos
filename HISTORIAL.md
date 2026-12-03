@@ -915,3 +915,11 @@ Se agrego la columna `products.search_text`: nombre + marca + categoria + taglin
 Ejemplos verificados: "trembolona" -> Trenoprime 100 mg y Triple XXX (los Trenboplex y las Trembolona de Landerlan estan ocultos, por eso no salen); "masteron" -> Drostoprime, Drostanolona Propionato, Mastaplex, Razor; "anavar" y "winstrol" tambien resuelven por sinonimo.
 
 Script: `site/scripts/build_search_text.py` (reconstruye los terminos de los 89 productos).
+
+### 2026-12-03 - Hero con imagen de fondo (VMS)
+
+Se integro la imagen generada con Nano Banana: viales VMS en semicirculo, tapas y etiquetas originales, caja con logo VMS en neon rojo.
+
+- Desktop: `hero-vms-desktop.webp` (2560x1086) como fondo con degradado horizontal para que el texto quede sobre negro.
+- Movil/tablet: `hero-vms-mobile.webp` (1536x2057) como banda inferior (background-size 100% auto, position bottom) con degradado vertical; la hero sube a min(96vh,900px), padding inferior 300px y se ocultan las estadisticas en <=900px.
+- Las imagenes quedaron tambien en `site/static/img/` para que el deploy sea reproducible.
