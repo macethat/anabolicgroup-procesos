@@ -98,9 +98,10 @@ section{padding:64px 0 110px}
 .searchbar select,.searchbar input{background:var(--surface);border:1px solid var(--rule);color:var(--ink);padding:11px 12px;font-family:var(--f-body);font-size:14px;min-width:180px;border-radius:0}
 .searchbar input{flex:1;min-width:220px}
 .searchbar select:focus,.searchbar input:focus{outline:none;border-color:var(--accent)}
-.searchbar button{background:var(--accent);border:0;color:#fff;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:0 22px;cursor:pointer;transition:filter .3s}
-.searchbar button:hover{filter:brightness(1.1)}
+.searchbar button{background:#BE101B;border:0;color:#fff;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:0 22px;cursor:pointer;transition:filter .3s}
+.searchbar button:hover{filter:brightness(1.12)}
 @media(max-width:820px){
+  :root{--muted:#AAB0B9}
   .searchbar{display:grid;gap:10px}
   .searchbar select,.searchbar input,.searchbar button{width:100%;min-width:0;height:50px;flex:none}
   .searchbar button{padding:0;font-size:12px}

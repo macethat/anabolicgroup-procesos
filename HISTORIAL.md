@@ -927,3 +927,8 @@ Se integro la imagen generada con Nano Banana: viales VMS en semicirculo, tapas 
 ### 2026-12-03 - Buscador en movil a ancho completo
 
 En <=820px el formulario de busqueda pasa a grid de una columna: categoria, marca, campo y boton BUSCAR a 100% de ancho y 50px de alto, igualando el boton de solicitar informacion. Verificado en 390px.
+
+### 2026-12-03 - Color del boton BUSCAR y gris mas claro en movil
+
+- Boton BUSCAR: de #E20613 a **#BE101B** (rojo mas profundo, menos intenso).
+- En <=820px la variable --muted pasa de #8A9099 a **#AAB0B9**, asi los textos secundarios (lead, labels, taglines, nav) son mas legibles sobre negro. Verificado por computed style.
