@@ -944,3 +944,7 @@ El paginador usaba `<nav>`, y la regla CSS `nav{position:fixed}` aplicaba a todo
 ### 2026-12-03 - Hero: contadores ocultos, nuevo subtitulo y linea
 
 Se ocultaron los contadores del hero (Productos / Marcas / Precios) con `display:none` (el markup queda para restaurar). Se reemplazo el subtitulo ("Precios en USD..." fuera) por copy tecnico sobre seleccion por concentracion, presentacion y trazabilidad, stock verificado y asesoria. Se agrego una linea horizontal (`.hero-rule`) despues del subtitulo, como separador antes de los CTA.
+
+### 2026-12-03 - Subtitulo del hero solo con bondades
+
+Se reemplazo el subtitulo por copy sin referencias comerciales: "Compuestos y peptidos de laboratorio con concentraciones verificadas, presentaciones completas y trazabilidad de origen. Cada ficha describe el compuesto, su funcion y su presentacion."
