@@ -923,3 +923,7 @@ Se integro la imagen generada con Nano Banana: viales VMS en semicirculo, tapas 
 - Desktop: `hero-vms-desktop.webp` (2560x1086) como fondo con degradado horizontal para que el texto quede sobre negro.
 - Movil/tablet: `hero-vms-mobile.webp` (1536x2057) como banda inferior (background-size 100% auto, position bottom) con degradado vertical; la hero sube a min(96vh,900px), padding inferior 300px y se ocultan las estadisticas en <=900px.
 - Las imagenes quedaron tambien en `site/static/img/` para que el deploy sea reproducible.
+
+### 2026-12-03 - Buscador en movil a ancho completo
+
+En <=820px el formulario de busqueda pasa a grid de una columna: categoria, marca, campo y boton BUSCAR a 100% de ancho y 50px de alto, igualando el boton de solicitar informacion. Verificado en 390px.
