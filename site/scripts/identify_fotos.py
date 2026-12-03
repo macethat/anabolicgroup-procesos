@@ -140,6 +140,8 @@ def main():
     orig = []
     for r in rows:
         p = os.path.join(BASE, r["archivo"])
+        if not os.path.exists(p):
+            p = os.path.join(BASE, "listos", r["archivo"])
         if os.path.exists(p):
             orig.append((r, features(p)))
 

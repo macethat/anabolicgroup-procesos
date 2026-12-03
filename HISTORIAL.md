@@ -891,3 +891,19 @@ Cloudflare servia las imagenes antiguas con Cache-Control de 10 anios (cf-cache-
 2. Filtro `img_ver` en app.py: las URLs de producto llevan `?v=<mtime del archivo>`, asi cualquier reemplazo futuro cambia la URL y evita la cache.
 
 Verificado: /static/img/stanoplex-10-mg-60tab.webp?v=1795050665 devuelve 40086 bytes (imagen nueva). Excel regenerado (89 miniaturas).
+
+### 2026-11-30 - Androlic: compuesto corregido (mesterolona)
+
+Confirmado por OCR de la caja y la ficha de Landerlan: Androlic 25 mg es **mesterolona**, no oximetolona (20 comprimidos). Corregido en la lista y en el catalogo (nombre, slug androlic-25-mg-mesterolona, descripcion y beneficio "Definicion + Dureza"). Sigue publicado en $54.99. Se quito de pendientes en el informe.
+
+### 2026-12-03 - Subida de las 89 fotos regeneradas
+
+Se recibieron las 89 imagenes con fondo satinado, se mapearon (OCR + nombre comercial + dosis, con correcciones manuales) y se subieron al catalogo.
+
+- Normalizadas a 1060x1080, WebP calidad 88, fondo tomado de las esquinas de cada imagen.
+- Nombres nuevos `<slug>-v2.webp` para evitar la cache de Cloudflare; el filtro `img_ver` agrega `?v=<mtime>`.
+- 89 de 89 productos actualizados (verificado: el sitio sirve las -v2 y la home muestra 61 tarjetas con la imagen nueva).
+- Mapeo y listado de subida guardados en `site/data/fotos-mapeo-20261203.csv` y `site/data/fotos-subida-20261203.csv`.
+- Las carpetas de trabajo (`fotos-productos/`, `imagenes/`) salen del control de versiones para no inflar el repo.
+
+Correcciones manuales del mapeo: Androlic (estaba como Provix), Clembutrex 40 mcg (estaba como Clenbuterol Landerlan), Testosterona Propinato, Razor (estaba como Trembolona Enantato) y Triple XXX (estaba como Razor).
