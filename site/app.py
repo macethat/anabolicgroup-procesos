@@ -1,7 +1,7 @@
 import os
 import re
 import html
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 import pymysql
 from flask import Flask, render_template, jsonify, abort, redirect, request, Response
 from dotenv import load_dotenv
@@ -99,12 +99,34 @@ def create_app():
                GROUP BY c.id, c.name, c.slug HAVING n > 0 ORDER BY c.name"""
         )
 
+    PER_PAGE = 21
+
+    def paginate(items):
+        total = len(items)
+        pages = max(1, (total + PER_PAGE - 1) // PER_PAGE)
+        try:
+            page = int(request.args.get("p", 1))
+        except (TypeError, ValueError):
+            page = 1
+        page = max(1, min(page, pages))
+        start = (page - 1) * PER_PAGE
+        return items[start:start + PER_PAGE], page, pages, total
+
+    def page_url(p):
+        args = request.args.to_dict(flat=True)
+        args["p"] = p
+        return request.path + "?" + urlencode(args) + "#catalogo"
+
+    def render_catalog(**kwargs):
+        items, page, pages, total = paginate(kwargs.pop("products"))
+        return render_template("index.html", products=items, page=page, pages=pages,
+                               total=total, page_url=page_url, **kwargs)
+
     @app.get("/")
     def index():
-        return render_template("index.html", hero=True, brands=get_brands(),
-                               categories=get_categories(), products=query(
-                                   PRODUCT_SQL + " ORDER BY b.sort_order, b.name, p.sort_order, p.name"),
-                               active_brand=None, active_cat=None, q="")
+        return render_catalog(hero=True, brands=get_brands(), categories=get_categories(),
+                              products=query(PRODUCT_SQL + " ORDER BY b.sort_order, b.name, p.sort_order, p.name"),
+                              active_brand=None, active_cat=None, q="")
 
     @app.get("/marca/<slug>/")
     def brand(slug):
@@ -114,8 +136,8 @@ def create_app():
         if not current:
             abort(404)
         products = query(PRODUCT_SQL + " AND b.slug = %s ORDER BY p.sort_order, p.name", (slug,))
-        return render_template("index.html", hero=False, brands=brands, categories=cats,
-                               products=products, active_brand=slug, active_cat=None, q="")
+        return render_catalog(hero=False, brands=brands, categories=cats,
+                              products=products, active_brand=slug, active_cat=None, q="")
 
     @app.get("/categoria/<slug>/")
     def categoria(slug):
@@ -125,8 +147,8 @@ def create_app():
         if not current:
             abort(404)
         products = query(PRODUCT_SQL + " AND c.slug = %s ORDER BY b.sort_order, p.sort_order, p.name", (slug,))
-        return render_template("index.html", hero=False, brands=brands, categories=cats,
-                               products=products, active_brand=None, active_cat=slug, q="")
+        return render_catalog(hero=False, brands=brands, categories=cats,
+                              products=products, active_brand=None, active_cat=slug, q="")
 
     @app.get("/buscar")
     def buscar():
@@ -146,9 +168,9 @@ def create_app():
             sql += " AND c.slug = %s"
             args.append(cat)
         sql += " ORDER BY b.sort_order, b.name, p.sort_order, p.name"
-        return render_template("index.html", hero=False, brands=get_brands(),
-                               categories=get_categories(), products=query(sql, args),
-                               active_brand=marca or None, active_cat=cat or None, q=q)
+        return render_catalog(hero=False, brands=get_brands(), categories=get_categories(),
+                              products=query(sql, args),
+                              active_brand=marca or None, active_cat=cat or None, q=q)
 
     @app.get("/producto/<slug>/")
     def product(slug):

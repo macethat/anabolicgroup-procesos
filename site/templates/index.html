@@ -13,7 +13,7 @@
       <h1 class="rise d2">Compuestos de <em>grado</em><br>profesional</h1>
       <p class="lead rise d3">Selección de compuestos y péptidos de laboratorio. Precios en USD, disponibilidad sujeta a stock y asesoría por WhatsApp.</p>
       <div class="stats rise d4">
-        <div><b>{{ products|length }}</b>Productos</div>
+        <div><b>{{ total }}</b>Productos</div>
         <div><b>{{ brands|length }}</b>Marcas</div>
         <div><b>USD</b>Precios</div>
       </div>
@@ -31,7 +31,7 @@
     <div class="shead">
       <div>
         <span class="label">Catálogo</span>
-        <h2>{{ products|length }} productos<br>disponibles</h2>
+        <h2>{{ total }} productos<br>disponibles</h2>
       </div>
       <p class="side">Filtra por marca o categoría, o busca por nombre. Toca un producto para ver su ficha y consultar por WhatsApp.</p>
     </div>
@@ -90,6 +90,17 @@
       <p class="empty">No hay productos con esos filtros.</p>
       {% endfor %}
     </div>
+
+    {% if pages > 1 %}
+    <nav class="pager" aria-label="Paginación">
+      {% if page > 1 %}<a class="pg-arrow" href="{{ page_url(page - 1) }}">← Anterior</a>{% endif %}
+      {% for n in range(1, pages + 1) %}
+      <a class="pg-num {% if n == page %}on{% endif %}" href="{{ page_url(n) }}" {% if n == page %}aria-current="page"{% endif %}>{{ n }}</a>
+      {% endfor %}
+      {% if page < pages %}<a class="pg-arrow" href="{{ page_url(page + 1) }}">Siguiente →</a>{% endif %}
+      <span class="pg-info">Página {{ page }} de {{ pages }} · {{ total }} productos</span>
+    </nav>
+    {% endif %}
   </div>
 </section>
 

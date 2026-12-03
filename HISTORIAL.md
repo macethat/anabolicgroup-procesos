@@ -932,3 +932,7 @@ En <=820px el formulario de busqueda pasa a grid de una columna: categoria, marc
 
 - Boton BUSCAR: de #E20613 a **#BE101B** (rojo mas profundo, menos intenso).
 - En <=820px la variable --muted pasa de #8A9099 a **#AAB0B9**, asi los textos secundarios (lead, labels, taglines, nav) son mas legibles sobre negro. Verificado por computed style.
+
+### 2026-12-03 - Paginacion del catalogo (3 paginas)
+
+El listado se pagina de 21 en 21: portada 61 productos -> 21 / 21 / 19. Aplica tambien a marca, categoria y buscador (si superan 21 resultados). Los enlaces conservan los filtros (`p` se suma a la query) y saltan a #catalogo; `?p` fuera de rango se ajusta a la ultima pagina. Nuevo componente `.pager` (numeros, anterior/siguiente y "Pagina X de Y · N productos").
