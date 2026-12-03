@@ -948,3 +948,7 @@ Se ocultaron los contadores del hero (Productos / Marcas / Precios) con `display
 ### 2026-12-03 - Subtitulo del hero solo con bondades
 
 Se reemplazo el subtitulo por copy sin referencias comerciales: "Compuestos y peptidos de laboratorio con concentraciones verificadas, presentaciones completas y trazabilidad de origen. Cada ficha describe el compuesto, su funcion y su presentacion."
+
+### 2026-12-03 - Subtitulo del hero: asesoria en la segunda frase
+
+Se reemplazo "Cada ficha describe el compuesto..." por "Si necesitas orientacion, te asesoramos por WhatsApp sobre compuesto, concentracion y presentacion."
