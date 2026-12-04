@@ -1024,3 +1024,7 @@ Se agrego `align-items:flex-start` y padding superior 120px en 721-900px: el blo
 ### 2026-12-04 - Hero tablet: alto ajustado para cerrar el hueco
 
 La imagen tablet (1536x2057) tiene el 40% superior vacio; con un hero de 100vh ese aire se veia como un hueco entre el CTA y los viales. Se bajo el hero a min(84vh,860px) con padding 110/30: los viales arrancan ~60px debajo del CTA y la seccion cierra a 860px.
+
+### 2026-12-04 - Hero tablet en un solo plano
+
+La imagen tablet ya tiene los viales al 53% de su alto, asi que con `background-size:cover` llena el hero (768x1024) sin zoom y el texto queda encima de la zona oscura: CTA termina en 473px y los viales empiezan en ~545px. Mismo plano, sin hueco y sin solape.
