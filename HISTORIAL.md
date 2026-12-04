@@ -1016,3 +1016,7 @@ Para lograr el efecto "desktop" en tablet hace falta una imagen especifica 3:4 c
 ### 2026-12-04 - Hero tablet con imagen propia (estilo desktop)
 
 Se genero y subio `hero-vms-tablet.webp` (1536x2057). En 721-900px el hero usa esa imagen anclada abajo a la derecha al 62% de alto, con degradado vertical: texto a la izquierda y viales abajo a la derecha, sin solapes. Reemplaza la banda inferior anterior.
+
+### 2026-12-04 - Hero tablet: contenido alineado arriba
+
+Se agrego `align-items:flex-start` y padding superior 120px en 721-900px: el bloque de texto queda pegado al header y desaparece el hueco superior; la imagen sigue anclada abajo a la derecha.
