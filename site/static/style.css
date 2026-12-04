@@ -106,7 +106,7 @@ section{padding:64px 0 110px}
   :root{--muted:#AAB0B9}
   .searchbar{display:grid;gap:10px}
   .searchbar select,.searchbar input,.searchbar button{width:100%;min-width:0;height:50px;flex:none}
-  .searchbar button{padding:0;font-size:12px}
+  .searchbar button{padding:0;font-size:13px;letter-spacing:.14em;font-weight:600}
 }
 .empty{padding:40px 0;color:var(--muted);font-family:var(--f-mono);font-size:14px}
 .pager{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:44px 0 10px;border-top:1px solid var(--rule);margin-top:40px}

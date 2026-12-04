@@ -980,3 +980,7 @@ Analizados los avisos "FDA Disclosure" e "Intended Purpose" de sitios de peptido
 ### 2026-12-03 - CTA de WhatsApp en movil al rojo del boton BUSCAR
 
 En <=720px el boton "Solicita informacion" pasa de verde WhatsApp (#25D366) a **#BE101B**, el mismo rojo del boton BUSCAR. En desktop se mantiene el icono verde + texto.
+
+### 2026-12-03 - BUSCAR igualado al CTA en movil
+
+En <=820px el boton BUSCAR usa el mismo tratamiento tipografico que "Solicita informacion": mono 13px, letter-spacing .14em, weight 600 (antes 12px / 500). Alturas: 50 vs 49 px.
