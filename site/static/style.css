@@ -220,9 +220,9 @@ footer{padding:48px 0;border-top:1px solid var(--rule)}
 .disclaimer{font-size:13px;color:#6f757d;margin:18px 0;line-height:1.6}
 .back{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .3s}
 .back:hover{color:var(--accent)}
-.related{padding:40px 0 100px}
+.related{padding-top:40px;padding-bottom:100px}
 .related h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 30px}
-.product-desc-wrap{padding:10px 0 20px}
+.product-desc-wrap{padding-top:10px;padding-bottom:20px}
 .product-desc-wrap h2{font-size:clamp(28px,3.6vw,42px);margin:10px 0 18px}
 .product-desc{color:var(--ink);font-size:15px;line-height:1.7;max-width:920px}
 .product-desc h2,.product-desc h3,.product-desc h4{font-family:var(--f-display);font-weight:400;letter-spacing:-.01em;margin:22px 0 10px;line-height:1.1}

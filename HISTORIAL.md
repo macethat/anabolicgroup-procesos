@@ -996,3 +996,9 @@ En <=820px el boton BUSCAR usa el mismo tratamiento tipografico que "Solicita in
 - Nav: los enlaces Catalogo/Marcas ya no se ocultan a 820px; el corte pasa a 640px, asi en tablet se ven.
 - 901-1200px (tablet horizontal): degradado horizontal mas oscuro en el 50% izquierdo para que el titular y la bajada no se mezclen con los viales.
 - Verificado en 768x1024 (home, buscar, producto) y 1024x768 (home, buscar).
+
+### 2026-12-04 - Fix: descripcion y relacionados sin margen lateral
+
+`.related{padding:40px 0 100px}` y `.product-desc-wrap{padding:10px 0 20px}` sobreescribian el padding horizontal de `.wrap` (0 40px) al tener la misma especificidad y estar despues. Descripcion y relacionados quedaban pegados a los bordes (se notaba sobre todo en tablet).
+
+Se cambiaron a `padding-top` / `padding-bottom` para conservar el 40px lateral de `.wrap`. Verificado en 768, 834, 1024 y 1440 px: padding-left 40px y contenido centrado en pantallas grandes.
