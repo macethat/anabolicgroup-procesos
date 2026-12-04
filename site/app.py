@@ -40,6 +40,7 @@ def tagline(value, limit=90):
 PRODUCT_SQL = """
 SELECT p.id, p.name, p.slug, p.excerpt, p.description, p.presentation,
        p.price, p.currency, p.stock_status, p.image,
+       REPLACE(p.image, '-v2.webp', '-card.webp') AS image_card,
        b.name AS brand, b.slug AS brand_slug,
        c.name AS category, c.slug AS category_slug
 FROM products p
@@ -70,11 +71,15 @@ def create_app():
         ASSET_VER = str(int(os.path.getmtime(os.path.join(app.root_path, "static", "style.css")))) + "b"
     except Exception:
         ASSET_VER = "1"
+    try:
+        JS_VER = str(int(os.path.getmtime(os.path.join(app.root_path, "static", "app.js"))))
+    except Exception:
+        JS_VER = ASSET_VER
 
     @app.context_processor
     def inject_globals():
         return dict(site_name=SITE_NAME, whatsapp=WA_NUMBER, wa_link=wa_link,
-                    year=2026, asset_ver=ASSET_VER)
+                    year=2026, asset_ver=ASSET_VER, js_ver=JS_VER)
 
     def query(sql, args=None):
         conn = get_db()

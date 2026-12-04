@@ -1044,3 +1044,12 @@ La imagen tablet ya tiene los viales al 53% de su alto, asi que con `background-
 - www -> apex en index.php (301 en un salto, incluso para URLs viejas) y regla de estaticos en .htaccess.
 - El CSS servido en el dominio principal estaba desactualizado (copia en public_html); se sincronizo y se agrego sufijo de version a ASSET_VER para forzar la nueva URL.
 - Subdominio test: se vacio `public_html` (queda la carpeta y el dominio para pruebas futuras).
+
+### 2026-12-04 - Rendimiento y accesibilidad (PageSpeed)
+
+- Miniaturas de tarjeta: 89 imagenes `-card.webp` a 720 px (1,6 MB total vs 3,9 MB); `srcset` 720w/1060w y `sizes` en home y relacionados. Ahorro ~65% por tarjeta.
+- Hero movil: `hero-vms-mobile-v2.webp` a 900 px (47 KB vs 140 KB).
+- `preload` con `fetchpriority="high"` de la imagen de hero segun breakpoint (movil/tablet/escritorio).
+- Fuentes de Google: preload + carga no bloqueante (`media="print"` + `onload`) con fallback `noscript`.
+- Accesibilidad: `aria-label` en el drawer de producto; contraste corregido en `.chip span`, `.card .brand` y `.pager .pg-info` (Lighthouse 93 -> 100).
+- SQL: nueva columna calculada `image_card` en `PRODUCT_SQL`.
