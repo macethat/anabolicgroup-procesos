@@ -952,3 +952,7 @@ Se reemplazo el subtitulo por copy sin referencias comerciales: "Compuestos y pe
 ### 2026-12-03 - Subtitulo del hero: asesoria en la segunda frase
 
 Se reemplazo "Cada ficha describe el compuesto..." por "Si necesitas orientacion, te asesoramos por WhatsApp sobre compuesto, concentracion y presentacion."
+
+### 2026-12-03 - Hero: asesoria en linea propia y subtitulo mas angosto
+
+Segunda frase reducida a "Asesoria directa por WhatsApp." en un span con display:block (siempre en su propia linea). Ancho del subtitulo de 46ch a 35ch con text-wrap:balance: 3 lineas de cuerpo + 1 de asesoria.
