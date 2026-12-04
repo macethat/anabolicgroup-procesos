@@ -1020,3 +1020,7 @@ Se genero y subio `hero-vms-tablet.webp` (1536x2057). En 721-900px el hero usa e
 ### 2026-12-04 - Hero tablet: contenido alineado arriba
 
 Se agrego `align-items:flex-start` y padding superior 120px en 721-900px: el bloque de texto queda pegado al header y desaparece el hueco superior; la imagen sigue anclada abajo a la derecha.
+
+### 2026-12-04 - Hero tablet: alto ajustado para cerrar el hueco
+
+La imagen tablet (1536x2057) tiene el 40% superior vacio; con un hero de 100vh ese aire se veia como un hueco entre el CTA y los viales. Se bajo el hero a min(84vh,860px) con padding 110/30: los viales arrancan ~60px debajo del CTA y la seccion cierra a 860px.

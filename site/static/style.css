@@ -60,7 +60,7 @@ p{margin:0 0 20px;max-width:64ch}
     background-color:#050607}
 }
 @media(min-width:721px) and (max-width:900px){
-  .hero{min-height:min(100vh,1000px);padding:120px 0 50px;align-items:flex-start}
+  .hero{min-height:min(84vh,860px);padding:110px 0 30px;align-items:flex-start}
   .hero-bg{background-image:
     linear-gradient(180deg,rgba(5,6,7,.88) 0%,rgba(5,6,7,.60) 30%,rgba(5,6,7,.20) 52%,rgba(5,6,7,0) 72%),
     radial-gradient(700px 420px at 86% 4%,rgba(226,6,19,.14),transparent 62%),
