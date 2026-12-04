@@ -244,7 +244,7 @@ footer{padding:48px 0;border-top:1px solid var(--rule)}
   .card .brand{font-size:10px}
   .wa-cta{display:flex;width:100%;gap:0}
   .wa-badge{display:none}
-  .wa-label{display:block;width:100%;text-align:center;background:#25D366;color:#fff;padding:14px 20px;border:0;font-weight:600}
+  .wa-label{display:block;width:100%;text-align:center;background:#BE101B;color:#fff;padding:14px 20px;border:0;font-weight:600}
   .wa-cta:hover .wa-label{color:#fff;border-bottom-color:transparent}
   .foot-in{gap:18px}
 }

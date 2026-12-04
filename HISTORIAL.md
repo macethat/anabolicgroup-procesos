@@ -976,3 +976,7 @@ Analizados los avisos "FDA Disclosure" e "Intended Purpose" de sitios de peptido
 - La nota del footer se movio a `/terminos` (segundo parrafo, "Contenido referencial..."). El footer vuelve a "Anabolic Group · Panama · Uso referencial".
 - `legal.html` ahora envuelve el contenido en `div.legal-body` (antes un `<p>`, que generaba `<p>` anidados con listas).
 - Aviso de ficha: 14px -> 16px; disclaimer inferior 12px -> 13px.
+
+### 2026-12-03 - CTA de WhatsApp en movil al rojo del boton BUSCAR
+
+En <=720px el boton "Solicita informacion" pasa de verde WhatsApp (#25D366) a **#BE101B**, el mismo rojo del boton BUSCAR. En desktop se mantiene el icono verde + texto.
