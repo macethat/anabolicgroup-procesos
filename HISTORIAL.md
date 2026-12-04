@@ -956,3 +956,9 @@ Se reemplazo "Cada ficha describe el compuesto..." por "Si necesitas orientacion
 ### 2026-12-03 - Hero: asesoria en linea propia y subtitulo mas angosto
 
 Segunda frase reducida a "Asesoria directa por WhatsApp." en un span con display:block (siempre en su propia linea). Ancho del subtitulo de 46ch a 35ch con text-wrap:balance: 3 lineas de cuerpo + 1 de asesoria.
+
+### 2026-12-03 - Nuevo H1 del hero y archivo de titulares
+
+Titulo elegido: **"Concentracion exacta. Pureza verificada."** (it)alicas rojas en "exacta" y "verificada"). Se ajusto el tamano del H1 a clamp(38px,5vw,68px) para que entre en dos lineas. Se quito "concentraciones verificadas" del subtitulo para no repetir: queda "Compuestos y peptidos de laboratorio con presentaciones completas y trazabilidad de origen. Asesoria directa por WhatsApp."
+
+Se guardaron todas las alternativas y el escaneo de competencia (Royal Peptides, SwissChems, Pure Bio Labs, DNA Peptides) en `TITULARES-HERO.md`.
