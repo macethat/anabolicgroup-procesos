@@ -1002,3 +1002,7 @@ En <=820px el boton BUSCAR usa el mismo tratamiento tipografico que "Solicita in
 `.related{padding:40px 0 100px}` y `.product-desc-wrap{padding:10px 0 20px}` sobreescribian el padding horizontal de `.wrap` (0 40px) al tener la misma especificidad y estar despues. Descripcion y relacionados quedaban pegados a los bordes (se notaba sobre todo en tablet).
 
 Se cambiaron a `padding-top` / `padding-bottom` para conservar el 40px lateral de `.wrap`. Verificado en 768, 834, 1024 y 1440 px: padding-left 40px y contenido centrado en pantallas grandes.
+
+### 2026-12-04 - Hero tablet: menos hueco entre texto e imagen
+
+En 721-900px el hero tenia min-height 92vh y 340px de padding inferior, lo que dejaba un espacio negro grande entre los CTA y la banda de viales. Se cambio a `min-height:0` y 330px de padding inferior: la banda arranca justo debajo de los CTA (hero 814px en iPad mini).
