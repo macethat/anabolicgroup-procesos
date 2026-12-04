@@ -35,7 +35,7 @@
         <dt>Categoría</dt><dd>{{ p.category or '—' }}</dd>
         <dt>Disponibilidad</dt><dd>{{ 'Disponible' if p.stock_status == 'instock' else 'Agotado' }}</dd>
       </dl>
-      <p class="aviso"><b>Consulta a tu médico antes de consumir este tipo de productos.</b> La información es referencial; requiere asesoría y supervisión de un profesional de la salud.</p>
+      <p class="aviso"><b>Consulta a tu médico antes de consumir este tipo de productos.</b> La información es referencial; requiere asesoría y supervisión de un profesional de la salud. No promete resultados.</p>
       {{ wa_cta(wa_link('Hola, me interesa ' ~ p.name ~ ' (' ~ p.brand ~ '). ¿Está disponible?'), 'Solicita información') }}
       <p class="disclaimer">Producto de uso referencial. No automedicarse. Su uso está supeditado a la completa responsabilidad del comprador.</p>
       <a class="back" href="/#catalogo">← Volver al catálogo</a>

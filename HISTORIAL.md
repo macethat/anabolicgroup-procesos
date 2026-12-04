@@ -962,3 +962,11 @@ Segunda frase reducida a "Asesoria directa por WhatsApp." en un span con display
 Titulo elegido: **"Concentracion exacta. Pureza verificada."** (it)alicas rojas en "exacta" y "verificada"). Se ajusto el tamano del H1 a clamp(38px,5vw,68px) para que entre en dos lineas. Se quito "concentraciones verificadas" del subtitulo para no repetir: queda "Compuestos y peptidos de laboratorio con presentaciones completas y trazabilidad de origen. Asesoria directa por WhatsApp."
 
 Se guardaron todas las alternativas y el escaneo de competencia (Royal Peptides, SwissChems, Pure Bio Labs, DNA Peptides) en `TITULARES-HERO.md`.
+
+### 2026-12-03 - Refuerzo de disclaimers (sin FDA ni RUO)
+
+Analizados los avisos "FDA Disclosure" e "Intended Purpose" de sitios de peptidos: se descarto copiarlos (la FDA no tiene jurisdiccion en Panama y "not for human use" contradice el catalogo). Se adopto la intencion adaptada:
+
+- `/descargo`: cinco puntos (sin evaluacion por autoridad sanitaria, no consejo medico ni promesa de resultados, supervision profesional, no apto para menores/embarazo/lactancia, responsabilidad del comprador). `legal.html` ahora renderiza HTML (`body|safe`).
+- Ficha de producto: se agrego "No promete resultados." al aviso.
+- Footer: nota "Contenido referencial. No constituye consejo medico ni promesa de resultados." en minusculas y tono bajo.

@@ -232,10 +232,23 @@ def create_app():
 
     @app.get("/descargo")
     def descargo():
-        return render_template("legal.html", title="Descargo de responsabilidad",
-                               body=("Consulta a tu médico antes de consumir este tipo de productos. Anabolic Group "
-                                     "no se hace responsable por el uso indebido de los productos. La información "
-                                     "publicada tiene fines informativos y no sustituye una consulta médica."))
+        body = (
+            "<p>Consulta a tu médico antes de consumir este tipo de productos. Anabolic Group "
+            "no se hace responsable por el uso indebido de los productos.</p>"
+            "<p>La información publicada tiene fines informativos y no sustituye una consulta médica. "
+            "En particular:</p>"
+            "<ul>"
+            "<li>La información de este catálogo <strong>no ha sido evaluada por ninguna autoridad sanitaria</strong> "
+            "y no pretende diagnosticar, tratar, curar ni prevenir ninguna enfermedad.</li>"
+            "<li><strong>No constituye consejo médico</strong> ni promesa de resultados.</li>"
+            "<li>Los productos requieren <strong>evaluación y supervisión de un profesional de la salud</strong>. "
+            "No automedicarse.</li>"
+            "<li><strong>No apto para menores de edad</strong>, mujeres embarazadas o en período de lactancia.</li>"
+            "<li>El uso es responsabilidad exclusiva del comprador. Anabolic Group no se hace responsable "
+            "de las consecuencias derivadas de un uso indebido.</li>"
+            "</ul>"
+        )
+        return render_template("legal.html", title="Descargo de responsabilidad", body=body)
 
     @app.get("/robots.txt")
     def robots():

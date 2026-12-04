@@ -165,6 +165,7 @@ footer{padding:48px 0;border-top:1px solid var(--rule)}
   font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .foot-logo{height:64px;width:auto}
 .foot-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.foot-note{display:block;font-size:11px;line-height:1.55;color:var(--muted);opacity:.85;margin-top:6px;max-width:34ch;text-transform:none;letter-spacing:0}
 .foot-links a{text-decoration:none;transition:color .3s}
 .foot-links a:hover{color:var(--accent)}
 
