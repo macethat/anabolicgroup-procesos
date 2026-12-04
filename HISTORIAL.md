@@ -1012,3 +1012,7 @@ En 721-900px el hero tenia min-height 92vh y 340px de padding inferior, lo que d
 Se intento que en 721-900px la imagen cubriera el hero (cover) como en desktop: con la imagen desktop los viales se ampliaban ~3x y el texto caia sobre las etiquetas; con la movil, igual. Se revirtio a la banda inferior (`100% auto`, position bottom), que es la unica composicion que funciona con el arte actual en formato vertical.
 
 Para lograr el efecto "desktop" en tablet hace falta una imagen especifica 3:4 con los viales en el tercio inferior y aire oscuro arriba.
+
+### 2026-12-04 - Hero tablet con imagen propia (estilo desktop)
+
+Se genero y subio `hero-vms-tablet.webp` (1536x2057). En 721-900px el hero usa esa imagen anclada abajo a la derecha al 62% de alto, con degradado vertical: texto a la izquierda y viales abajo a la derecha, sin solapes. Reemplaza la banda inferior anterior.
