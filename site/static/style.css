@@ -13,6 +13,10 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.04;
 p{margin:0 0 20px;max-width:64ch}
 .muted{color:var(--muted)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
+@media(max-width:720px){
+  .grain{display:none}
+  #nav{backdrop-filter:none;background:rgba(10,11,13,.94)}
+}
 @media(max-width:640px){.wrap{padding:0 22px}}
 .label{font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block}
 

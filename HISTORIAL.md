@@ -1053,3 +1053,11 @@ La imagen tablet ya tiene los viales al 53% de su alto, asi que con `background-
 - Fuentes de Google: preload + carga no bloqueante (`media="print"` + `onload`) con fallback `noscript`.
 - Accesibilidad: `aria-label` en el drawer de producto; contraste corregido en `.chip span`, `.card .brand` y `.pager .pg-info` (Lighthouse 93 -> 100).
 - SQL: nueva columna calculada `image_card` en `PRODUCT_SQL`.
+
+### 2026-12-04 - Segunda ronda de rendimiento
+
+- Tercera variante de tarjeta: `-card-sm.webp` (420 px, ~7,5 KB) y `sizes` ajustado al grid real (2 columnas en movil). En movil se sirve la de 420 px en lugar de la de 1060 px.
+- Logo: `logo-420.webp` (7,4 KB con alfa) en nav y pie, en lugar de `logo.png` (23 KB, 2481x1481).
+- Movil: se desactiva la capa `.grain` (mix-blend-mode a pantalla completa) y el `backdrop-filter` del nav; el desglose de LCP marcaba 1.980 ms de retraso de renderizado en `.hero-bg`.
+- `#d-img` del drawer con width/height explicitos.
+- Resultado PSI movil medido tras preload/fuentes/hero: Rendimiento 92 (antes 90), Accesibilidad 100 (antes 93), Practicas 100, SEO 100; FCP 1,5 s (antes 1,7), LCP 2,9 s (antes 3,2), TBT 0 (antes 40 ms), CLS 0.

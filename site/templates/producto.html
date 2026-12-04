@@ -59,7 +59,7 @@
     {% for r in related %}
     <a class="card" href="/producto/{{ r.slug }}/">
       <span class="plate">
-        {% if r.image %}<img src="{{ r.image_card }}?v={{ r.image_card|img_ver }}" srcset="{{ r.image_card }}?v={{ r.image_card|img_ver }} 720w, {{ r.image }}?v={{ r.image|img_ver }} 1060w" sizes="(max-width:640px) 88vw, (max-width:900px) 44vw, 370px" alt="{{ r.name }} {{ r.brand }}" loading="lazy" decoding="async" width="720" height="734">{% endif %}
+        {% if r.image %}<img src="{{ r.image_card }}?v={{ r.image_card|img_ver }}" srcset="{{ r.image_card_sm }}?v={{ r.image_card_sm|img_ver }} 420w, {{ r.image_card }}?v={{ r.image_card|img_ver }} 720w, {{ r.image }}?v={{ r.image|img_ver }} 1060w" sizes="(max-width:640px) 42vw, (max-width:900px) 43vw, 280px" alt="{{ r.name }} {{ r.brand }}" loading="lazy" decoding="async" width="720" height="734">{% endif %}
         <span class="bar"></span>
       </span>
       <span class="meta">

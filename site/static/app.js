@@ -15,6 +15,14 @@
 
   const panel = document.getElementById('panel');
   const scrim = document.getElementById('scrim');
+
+  // Filtros: al cambiar marca o categoria se aplica solo (el boton queda para el texto)
+  document.querySelectorAll('.searchbar select').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      if (sel.form) sel.form.submit();
+    });
+  });
+
   if (!panel || !scrim) return;
   const $ = function (id) { return document.getElementById(id); };
   const WA = window.WA_NUMBER || '50760990195';

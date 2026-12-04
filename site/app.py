@@ -41,6 +41,7 @@ PRODUCT_SQL = """
 SELECT p.id, p.name, p.slug, p.excerpt, p.description, p.presentation,
        p.price, p.currency, p.stock_status, p.image,
        REPLACE(p.image, '-v2.webp', '-card.webp') AS image_card,
+       REPLACE(p.image, '-v2.webp', '-card-sm.webp') AS image_card_sm,
        b.name AS brand, b.slug AS brand_slug,
        c.name AS category, c.slug AS category_slug
 FROM products p
