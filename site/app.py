@@ -225,10 +225,15 @@ def create_app():
 
     @app.get("/terminos")
     def terminos():
-        return render_template("legal.html", title="Términos y condiciones",
-                               body=("La información de este catálogo es referencial y no constituye consejo médico. "
-                                     "Los productos son de uso referencial y requieren asesoría y supervisión de un "
-                                     "profesional de la salud. No automedicarse. Uso bajo responsabilidad del comprador."))
+        body = (
+            "<p>La información de este catálogo es referencial. Los productos requieren asesoría y "
+            "supervisión de un profesional de la salud y no deben usarse sin evaluación previa. "
+            "No automedicarse. Uso bajo responsabilidad del comprador.</p>"
+            "<p><strong>Contenido referencial:</strong> no constituye consejo médico ni promesa de "
+            "resultados; no ha sido evaluado por ninguna autoridad sanitaria y no pretende diagnosticar, "
+            "tratar, curar ni prevenir ninguna enfermedad.</p>"
+        )
+        return render_template("legal.html", title="Términos y condiciones", body=body)
 
     @app.get("/descargo")
     def descargo():

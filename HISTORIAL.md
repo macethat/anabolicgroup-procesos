@@ -970,3 +970,9 @@ Analizados los avisos "FDA Disclosure" e "Intended Purpose" de sitios de peptido
 - `/descargo`: cinco puntos (sin evaluacion por autoridad sanitaria, no consejo medico ni promesa de resultados, supervision profesional, no apto para menores/embarazo/lactancia, responsabilidad del comprador). `legal.html` ahora renderiza HTML (`body|safe`).
 - Ficha de producto: se agrego "No promete resultados." al aviso.
 - Footer: nota "Contenido referencial. No constituye consejo medico ni promesa de resultados." en minusculas y tono bajo.
+
+### 2026-12-03 - Disclaimers: footer a terminos y aviso de ficha mas grande
+
+- La nota del footer se movio a `/terminos` (segundo parrafo, "Contenido referencial..."). El footer vuelve a "Anabolic Group · Panama · Uso referencial".
+- `legal.html` ahora envuelve el contenido en `div.legal-body` (antes un `<p>`, que generaba `<p>` anidados con listas).
+- Aviso de ficha: 14px -> 16px; disclaimer inferior 12px -> 13px.
