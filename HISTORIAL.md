@@ -989,3 +989,10 @@ En <=820px el boton BUSCAR usa el mismo tratamiento tipografico que "Solicita in
 
 - `#catalogo.no-hero{padding-top:150px}`: en /buscar, /marca y /categoria el titulo ("X productos disponibles") ya no queda debajo del header fijo.
 - Nueva fila "Filtros activos" con chips (busqueda, categoria y marca con su nombre) y boton rojo **Limpiar filtros ✕** que vuelve a `/#catalogo`. Aparece solo cuando hay filtros.
+
+### 2026-12-04 - Revision tablet
+
+- Hero: se separo el tramo 721-900px del movil. En tablet usa la imagen desktop como banda inferior (`background-size:100% auto`, `position:bottom`), hero 92vh y padding inferior 340px; antes la imagen movil se escalaba a 100% de ancho y tapaba los CTA.
+- Nav: los enlaces Catalogo/Marcas ya no se ocultan a 820px; el corte pasa a 640px, asi en tablet se ven.
+- 901-1200px (tablet horizontal): degradado horizontal mas oscuro en el 50% izquierdo para que el titular y la bajada no se mezclen con los viales.
+- Verificado en 768x1024 (home, buscar, producto) y 1024x768 (home, buscar).
