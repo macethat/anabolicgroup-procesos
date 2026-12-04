@@ -1,9 +1,36 @@
 <?php
 // Proxy PHP -> app Python (127.0.0.1:8000)
-// Permite publicar la app sin reverse proxy en nginx (proxy_http no disponible).
+// Publica la app sin reverse proxy en nginx (proxy_http no disponible).
 $backend = 'http://127.0.0.1:8000';
 $uri = $_SERVER['REQUEST_URI'] ?? '/';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$host = $_SERVER['HTTP_HOST'] ?? 'anabolicgroup.com';
+
+$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+    || (($_SERVER['SERVER_PORT'] ?? '') == '443');
+$scheme = $https ? 'https' : 'http';
+$path = parse_url($uri, PHP_URL_PATH) ?: '/';
+
+// --- Redirecciones 301 del sitio anterior (WooCommerce) ---
+$map = file_exists(__DIR__ . '/redirects.php') ? require __DIR__ . '/redirects.php' : [];
+$norm = rtrim($path, '/') . '/';
+if (isset($map[$norm])) {
+    header('Location: ' . $scheme . '://' . $host . $map[$norm], true, 301);
+    exit;
+}
+if (preg_match('#^/product-category/([^/]+)/?$#', $path, $m)) {
+    header('Location: ' . $scheme . '://' . $host . '/categoria/' . $m[1] . '/', true, 301);
+    exit;
+}
+if (preg_match('#^/product-brand/([^/]+)/?$#', $path, $m)) {
+    header('Location: ' . $scheme . '://' . $host . '/marca/' . $m[1] . '/', true, 301);
+    exit;
+}
+if (preg_match('#^/(shop|tienda|cart|checkout|my-account|wp-login\.php|feed)/?#', $path)) {
+    header('Location: ' . $scheme . '://' . $host . '/#catalogo', true, 301);
+    exit;
+}
 
 function req_headers() {
     if (function_exists('getallheaders')) {
@@ -27,11 +54,8 @@ foreach (req_headers() as $k => $v) {
     $headers[] = "$k: $v";
 }
 // Datos del proxy para que Flask genere URLs absolutas correctas (JSON-LD, canonical).
-$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
-    || (($_SERVER['SERVER_PORT'] ?? '') == '443');
 $headers[] = 'X-Forwarded-Proto: ' . ($https ? 'https' : 'http');
-$headers[] = 'X-Forwarded-Host: ' . ($_SERVER['HTTP_HOST'] ?? 'test.anabolicgroup.com');
+$headers[] = 'X-Forwarded-Host: ' . $host;
 $headers[] = 'X-Forwarded-For: ' . ($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1');
 
 $resp_headers = [];

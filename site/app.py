@@ -257,7 +257,7 @@ def create_app():
 
     @app.get("/robots.txt")
     def robots():
-        return Response("User-agent: *\nDisallow: /\n", mimetype="text/plain")
+        return Response("User-agent: *\nAllow: /\n", mimetype="text/plain")
 
     @app.get("/health")
     def health():

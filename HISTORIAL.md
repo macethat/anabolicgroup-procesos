@@ -1028,3 +1028,12 @@ La imagen tablet (1536x2057) tiene el 40% superior vacio; con un hero de 100vh e
 ### 2026-12-04 - Hero tablet en un solo plano
 
 La imagen tablet ya tiene los viales al 53% de su alto, asi que con `background-size:cover` llena el hero (768x1024) sin zoom y el texto queda encima de la zona oscura: CTA termina en 473px y los viales empiezan en ~545px. Mismo plano, sin hueco y sin solape.
+
+### 2026-12-04 - Publicacion en el dominio principal (anabolicgroup.com)
+
+- Respaldos: `wp-files-20261204.tar.gz` (2.3 GB, 68.526 archivos, verificado), `wp-db-20261204.sql.gz` y `catalogo-db-20261204.sql.gz` (descargados a `C:\anabolicgroup\backups`).
+- Redirecciones 301: 77 productos (`/product/<slug-viejo>/` -> `/producto/<slug-nuevo>/`), categorias y marcas por patron, y `/shop`, `/cart`, `/checkout`, `/my-account` -> `/#catalogo`.
+- `robots.txt` pasa de `Disallow: /` a `Allow: /` para que los 301 sean rastreables.
+- Corte: `public_html` -> `public_html_wp_20261204`; nuevo docroot con el proxy, `redirects.php` y `static/`.
+- Verificado en el dominio: home 200, fichas 200, categoria/marca 200, paginacion 200, 301 de URL vieja, 404 de slug inexistente, canonical y JSON-LD con https://anabolicgroup.com.
+- WordPress queda dormido (archivos y base intactos) para rollback.
