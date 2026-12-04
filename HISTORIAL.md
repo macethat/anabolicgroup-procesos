@@ -1006,3 +1006,9 @@ Se cambiaron a `padding-top` / `padding-bottom` para conservar el 40px lateral d
 ### 2026-12-04 - Hero tablet: menos hueco entre texto e imagen
 
 En 721-900px el hero tenia min-height 92vh y 340px de padding inferior, lo que dejaba un espacio negro grande entre los CTA y la banda de viales. Se cambio a `min-height:0` y 330px de padding inferior: la banda arranca justo debajo de los CTA (hero 814px en iPad mini).
+
+### 2026-12-04 - Hero tablet: se probo fondo completo y se revirtio
+
+Se intento que en 721-900px la imagen cubriera el hero (cover) como en desktop: con la imagen desktop los viales se ampliaban ~3x y el texto caia sobre las etiquetas; con la movil, igual. Se revirtio a la banda inferior (`100% auto`, position bottom), que es la unica composicion que funciona con el arte actual en formato vertical.
+
+Para lograr el efecto "desktop" en tablet hace falta una imagen especifica 3:4 con los viales en el tercio inferior y aire oscuro arriba.
