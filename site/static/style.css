@@ -213,7 +213,15 @@ footer{padding:48px 0;border-top:1px solid var(--rule)}
 .specs dd{margin:0;text-align:right}
 .aviso{font-size:16px;color:var(--muted);border-left:2px solid var(--accent);padding:6px 0 6px 16px;margin:0 0 24px;line-height:1.65}
 .legal-body{color:var(--ink);font-size:16px;line-height:1.75}
-.legal-body p{margin:0 0 16px}
+.brands-page{padding-top:150px}
+.brands-page h1{font-size:clamp(38px,5vw,64px);margin:12px 0 10px}
+.brands-page .side{color:var(--muted);margin:0 0 34px;max-width:46ch}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-bottom:34px}
+.brand-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);padding:26px 22px;text-decoration:none;color:inherit;transition:border-color .3s,background .3s}
+.brand-card:hover{border-color:#3a3f46;background:var(--surface)}
+.brand-name{font-family:var(--f-display);font-size:26px;line-height:1.1}
+.brand-count{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand-go{margin-top:10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.legal-body p{margin:0 0 16px}
 .legal-body ul{margin:0 0 16px;padding-left:20px}
 .legal-body li{margin-bottom:8px}
 .aviso b{color:var(--ink)}

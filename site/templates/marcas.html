@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Marcas — {{ site_name }}{% endblock %}
+{% block description %}Marcas del catálogo de {{ site_name }}: compuestos y péptidos por laboratorio.{% endblock %}
+
+{% block content %}
+<section class="brands-page">
+  <div class="wrap">
+    <span class="label">Catálogo</span>
+    <h1>Marcas</h1>
+    <p class="side">Elige un laboratorio para ver todos sus productos.</p>
+
+    <div class="brand-grid">
+      {% for b in brands %}
+      <a class="brand-card" href="/marca/{{ b.slug }}/">
+        <span class="brand-name">{{ b.name }}</span>
+        <span class="brand-count">{{ b.n }} producto{% if b.n != 1 %}s{% endif %}</span>
+        <span class="brand-go">Ver catálogo →</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <a class="back" href="/#catalogo">← Volver al catálogo</a>
+  </div>
+</section>
+{% endblock %}

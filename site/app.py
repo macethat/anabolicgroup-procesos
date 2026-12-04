@@ -67,7 +67,7 @@ def create_app():
 
     app.add_template_filter(img_ver)
     try:
-        ASSET_VER = str(int(os.path.getmtime(os.path.join(app.root_path, "static", "style.css"))))
+        ASSET_VER = str(int(os.path.getmtime(os.path.join(app.root_path, "static", "style.css")))) + "b"
     except Exception:
         ASSET_VER = "1"
 
@@ -127,6 +127,10 @@ def create_app():
         return render_catalog(hero=True, brands=get_brands(), categories=get_categories(),
                               products=query(PRODUCT_SQL + " ORDER BY b.sort_order, b.name, p.sort_order, p.name"),
                               active_brand=None, active_cat=None, q="")
+
+    @app.get("/marcas")
+    def marcas():
+        return render_template("marcas.html", brands=get_brands())
 
     @app.get("/marca/<slug>/")
     def brand(slug):

@@ -1037,3 +1037,10 @@ La imagen tablet ya tiene los viales al 53% de su alto, asi que con `background-
 - Corte: `public_html` -> `public_html_wp_20261204`; nuevo docroot con el proxy, `redirects.php` y `static/`.
 - Verificado en el dominio: home 200, fichas 200, categoria/marca 200, paginacion 200, 301 de URL vieja, 404 de slug inexistente, canonical y JSON-LD con https://anabolicgroup.com.
 - WordPress queda dormido (archivos y base intactos) para rollback.
+
+### 2026-12-04 - Pagina /marcas, redireccion www y limpieza del subdominio
+
+- Nueva ruta `/marcas` con grid de las 6 marcas y su conteo; el enlace "Marcas" del menu apunta ahi (antes iba a `/#marcas`, que no existia).
+- www -> apex en index.php (301 en un salto, incluso para URLs viejas) y regla de estaticos en .htaccess.
+- El CSS servido en el dominio principal estaba desactualizado (copia en public_html); se sincronizo y se agrego sufijo de version a ASSET_VER para forzar la nueva URL.
+- Subdominio test: se vacio `public_html` (queda la carpeta y el dominio para pruebas futuras).

@@ -5,6 +5,8 @@ $backend = 'http://127.0.0.1:8000';
 $uri = $_SERVER['REQUEST_URI'] ?? '/';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $host = $_SERVER['HTTP_HOST'] ?? 'anabolicgroup.com';
+$canonical_host = 'anabolicgroup.com';
+$is_www = stripos($host, 'www.') === 0;
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
@@ -16,7 +18,12 @@ $path = parse_url($uri, PHP_URL_PATH) ?: '/';
 $map = file_exists(__DIR__ . '/redirects.php') ? require __DIR__ . '/redirects.php' : [];
 $norm = rtrim($path, '/') . '/';
 if (isset($map[$norm])) {
-    header('Location: ' . $scheme . '://' . $host . $map[$norm], true, 301);
+    header('Location: https://' . $canonical_host . $map[$norm], true, 301);
+    exit;
+}
+// www -> dominio canonico (una sola redireccion tambien para URLs viejas)
+if ($is_www) {
+    header('Location: https://' . $canonical_host . $uri, true, 301);
     exit;
 }
 if (preg_match('#^/product-category/([^/]+)/?$#', $path, $m)) {
