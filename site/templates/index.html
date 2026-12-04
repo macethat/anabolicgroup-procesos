@@ -27,7 +27,7 @@
 </header>
 {% endif %}
 
-<section id="catalogo">
+<section id="catalogo" class="{% if not hero %}no-hero{% endif %}">
   <div class="wrap">
     <div class="shead">
       <div>
@@ -53,6 +53,16 @@
       <input type="search" name="q" value="{{ q or '' }}" placeholder="Buscar producto por nombre…" aria-label="Buscar producto">
       <button type="submit">Buscar</button>
     </form>
+
+    {% if q or active_brand or active_cat %}
+    <div class="filters-active">
+      <span class="fa-note">Filtros activos</span>
+      {% if q %}<span class="fa-chip">Búsqueda: “{{ q }}”</span>{% endif %}
+      {% if active_cat %}<span class="fa-chip">{% for c in categories %}{% if c.slug == active_cat %}{{ c.name }}{% endif %}{% endfor %}</span>{% endif %}
+      {% if active_brand %}<span class="fa-chip">{% for b in brands %}{% if b.slug == active_brand %}{{ b.name }}{% endif %}{% endfor %}</span>{% endif %}
+      <a class="fa-clear" href="/#catalogo">Limpiar filtros ✕</a>
+    </div>
+    {% endif %}
 
     <div class="filters">
       <span class="filter-label">Marca</span>

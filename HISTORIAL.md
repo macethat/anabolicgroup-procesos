@@ -984,3 +984,8 @@ En <=720px el boton "Solicita informacion" pasa de verde WhatsApp (#25D366) a **
 ### 2026-12-03 - BUSCAR igualado al CTA en movil
 
 En <=820px el boton BUSCAR usa el mismo tratamiento tipografico que "Solicita informacion": mono 13px, letter-spacing .14em, weight 600 (antes 12px / 500). Alturas: 50 vs 49 px.
+
+### 2026-12-03 - Header sobre contenido en paginas sin hero + limpiar filtros
+
+- `#catalogo.no-hero{padding-top:150px}`: en /buscar, /marca y /categoria el titulo ("X productos disponibles") ya no queda debajo del header fijo.
+- Nueva fila "Filtros activos" con chips (busqueda, categoria y marca con su nombre) y boton rojo **Limpiar filtros ✕** que vuelve a `/#catalogo`. Aparece solo cuando hay filtros.
